@@ -1,122 +1,55 @@
-# Estudos de SQL
+# Base de Dados | Compre+
 
-Repositório com aulas, exercícios e laboratórios práticos desenvolvidos durante meus estudos de SQL para análise de dados.
+Arquivos da base de dados utilizada nas aulas, exercícios e laboratórios de SQL.
 
-O objetivo é consolidar os principais conceitos de consulta, manipulação e análise de dados utilizando bancos relacionais.
+A base representa uma empresa fictícia de varejo chamada **Compre+**, que realiza vendas por diferentes canais, como lojas físicas, site e aplicativo. Foi criada para praticar consultas, análises e construção de indicadores de negócio.
 
-## Conteúdo estudado
+## Modelo de dados
 
-### DDL (Data Definition Language)
+A estrutura utiliza o modelo **Star Schema**, composto por uma tabela fato central e tabelas dimensão.
 
-Comandos utilizados para criar e alterar estruturas do banco de dados.
+### Tabela fato
 
-- `CREATE DATABASE`
-- `CREATE TABLE`
-- `ALTER TABLE`
-- `DROP TABLE`
-- `DROP DATABASE`
+- `fato_vendas`
 
-### DML (Data Manipulation Language)
+### Tabelas dimensão
 
-Comandos utilizados para inserir, atualizar e remover registros.
+- `dim_calendario`
+- `dim_cliente`
+- `dim_produto`
+- `dim_loja`
 
-- `INSERT INTO`
-- `UPDATE`
-- `DELETE`
+## Volume de dados
 
-### DQL (Data Query Language)
+- 10.000 registros de vendas
+- 500 clientes
+- 500 produtos
+- 30 lojas e canais de venda
+- 1.096 datas entre 2023 e 2025
 
-Comandos utilizados para consultar e analisar dados.
+## Principais análises
 
-- `SELECT`
-- `WHERE`
-- `ORDER BY`
-- `LIMIT`
-- `AS`
-- `DESCRIBE`
+A base permite praticar análises como:
 
-### Operadores e filtros
+- Receita por período
+- Ticket médio
+- Vendas por produto e categoria
+- Vendas por loja, canal e região
+- Comportamento de clientes
+- Impacto de devoluções
+- Indicadores de desempenho comercial
 
-- `=`
-- `<>`
-- `AND`
-- `OR`
-- `NOT`
-- `IN`
-- `NOT IN`
-- `BETWEEN`
-- `LIKE`
-- `IS NULL`
+## Tópicos praticados nas aulas
 
-### Funções de agregação
+- Consultas com `SELECT`
+- Filtros com `WHERE`
+- Ordenação com `ORDER BY`
+- Funções de agregação (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`)
+- Agrupamentos com `GROUP BY`
+- Filtros com `HAVING`
+- Formatação de resultados
+- Exploração e validação de dados
 
-- `COUNT()`
-- `COUNT(DISTINCT)`
-- `SUM()`
-- `AVG()`
-- `MIN()`
-- `MAX()`
-- `ROUND()`
+## Observação
 
-### Agrupamento e análise
-
-- `GROUP BY`
-- `HAVING`
-
-### Formatação de resultados
-
-- `CONCAT()`
-- `FORMAT()`
-- `REPLACE()`
-- `DATE_FORMAT()`
-
-## Exercícios realizados
-
-### Aula 01 | Fundamentos de SQL
-
-- Criação de bancos e tabelas
-- Inserção de registros
-- Consultas básicas
-- Atualização e exclusão de dados
-- Alteração da estrutura de tabelas
-
-### Aula 02 e 03 | Consultas e Filtros
-
-- Filtros com múltiplas condições
-- Operadores lógicos
-- Pesquisa com `LIKE`
-- Tratamento de valores nulos
-- Operações matemáticas em consultas
-
-### Aula 04 | Agregações e Agrupamentos
-
-- Contagens e somatórios
-- Cálculo de médias
-- Agrupamento de dados
-- Indicadores de negócio
-- Formatação de datas e valores monetários
-
-### Lab SQL 01 | GenSocial
-
-- Consultas em uma base de rede social
-- Filtros por gênero e data
-- Contagem de registros
-- Soma e média de métricas
-- Agrupamento por categoria
-- Resolução completa do laboratório (8/8 tarefas)
-
-## Ambiente utilizado
-
-- MariaDB
-- HeidiSQL
-
-> Os exercícios foram executados em MariaDB utilizando o HeidiSQL. Os comandos estudados possuem alta compatibilidade com MySQL, sendo aplicáveis na grande maioria dos cenários de estudo, análise e manipulação de dados.
-
-## Próximos tópicos
-
-- `JOINs` (`INNER`, `LEFT`, `RIGHT`)
-- Relacionamento entre tabelas
-- Subconsultas
-- Views
-- Funções de janela
-- Projetos de análise de dados com SQL
+A base contém algumas inconsistências intencionais para permitir exercícios de qualidade, exploração e tratamento de dados durante as aulas.
