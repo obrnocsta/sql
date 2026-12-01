@@ -96,7 +96,8 @@ SELECT * FROM pedidos;
 SELECT clientes.nome_cliente, SUM(pedidos.total) AS total_vendas
 FROM pedidos
 INNER JOIN clientes ON pedidos.id_cliente = clientes.id_cliente
-GROUP BY pedidos.total DESC;
+GROUP BY clientes.nome_cliente
+ORDER BY total_vendas DESC;
 
 
 -- ---------------------------------------------------------------------
@@ -107,7 +108,7 @@ SELECT produtos.nome_produto, SUM(pedidos.quantidade) AS quantidade_total
 FROM pedidos
 INNER JOIN produtos ON pedidos.id_produto = produtos.id_produto
 GROUP BY produtos.nome_produto
-ORDER BY pedidos.quantidade DESC
+ORDER BY quantidade_total DESC
 LIMIT 1;
 
 
@@ -126,7 +127,7 @@ ORDER BY receita_total DESC;
 -- Tarefa 4
 -- Quantos pedidos foram feitos em cada data?
 -- ---------------------------------------------------------------------
-SELECT data_pedido, COUNT(pedidos.quantidade) AS total_pedidos
+SELECT data_pedido, COUNT(id_pedido) AS total_pedidos
 FROM pedidos
 GROUP BY data_pedido;
 
